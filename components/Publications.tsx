@@ -1,11 +1,16 @@
+"use client";
 import { BookOpen } from "lucide-react";
-import { publications } from "@/data/portfolio";
+import { portfolioData } from "@/data/portfolio";
+import { useLang } from "@/context/LanguageContext";
 import SectionHeading from "./SectionHeading";
 
 export default function Publications() {
+  const { lang } = useLang();
+  const { publications, ui } = portfolioData[lang];
+
   return (
     <section id="maqolalar" className="mx-auto max-w-6xl px-4 py-20">
-      <SectionHeading title="Ilmiy maqolalar va konferensiyalar" />
+      <SectionHeading title={ui.publicationsTitle} />
       <div className="space-y-4">
         {publications.map((p) => (
           <article key={p.title} className="flex gap-4 rounded-xl border border-line bg-surface p-6">

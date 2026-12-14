@@ -1,10 +1,15 @@
-import { experience } from "@/data/portfolio";
+"use client";
+import { portfolioData } from "@/data/portfolio";
+import { useLang } from "@/context/LanguageContext";
 import SectionHeading from "./SectionHeading";
 
 export default function Experience() {
+  const { lang } = useLang();
+  const { experience, ui } = portfolioData[lang];
+
   return (
     <section id="talim" className="mx-auto max-w-6xl px-4 py-20">
-      <SectionHeading title="Ta'lim va Faoliyat" />
+      <SectionHeading title={ui.experienceTitle} />
       <ol className="relative space-y-10 border-l border-line pl-8">
         {experience.map((e) => (
           <li key={e.title} className="relative">

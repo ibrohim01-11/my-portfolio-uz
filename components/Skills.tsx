@@ -1,10 +1,15 @@
-import { skills } from "@/data/portfolio";
+"use client";
+import { portfolioData } from "@/data/portfolio";
+import { useLang } from "@/context/LanguageContext";
 import SectionHeading from "./SectionHeading";
 
 export default function Skills() {
+  const { lang } = useLang();
+  const { skills, ui } = portfolioData[lang];
+
   return (
     <section id="konikmalar" className="mx-auto max-w-6xl px-4 py-20">
-      <SectionHeading title="Texnik va Muhandislik Ko'nikmalari" />
+      <SectionHeading title={ui.skillsTitle} />
       <div className="grid gap-6 md:grid-cols-3">
         {skills.map((s) => (
           <div key={s.group} className="rounded-xl border border-line bg-surface p-6">

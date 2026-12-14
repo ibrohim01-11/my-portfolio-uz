@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 const body = Manrope({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-body" });
 const head = Space_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-head" });
 
 export const metadata: Metadata = {
-  title: "Ibrohim Tohirjonov — Energetika muhandisligi talabasi va tadqiqotchi",
-  description: "Qayta tiklanuvchi energiya, gidroenergetika, issiqlik texnikasi va ilmiy tadqiqotlar portfoliosi.",
+  title: "Ibrohim Tohirjonov — Energetika muhandisligi va Data Science",
+  description: "Qayta tiklanuvchi energiya, gidroenergetika, sun'iy intellekt va ilmiy tadqiqotlar portfoliosi.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -20,7 +21,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className={`${body.variable} ${head.variable} antialiased`}>{children}</body>
+      <body className={`${body.variable} ${head.variable} antialiased`}>
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }
