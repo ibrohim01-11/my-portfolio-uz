@@ -29,7 +29,8 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <a href="#" className="flex items-center gap-2 font-display font-bold">
-          <Zap className="h-5 w-5 text-amber" aria-hidden /> I. Tohirjonov
+          <Zap className="h-5 w-5 text-amber" aria-hidden />{" "}
+{lang === "ru" ? "И. Тохиржонов" : "I. Tohirjonov"}
         </a>
         <ul className="hidden items-center gap-5 text-sm text-muted xl:flex">
           {navLinks.map((l) => (
